@@ -1,0 +1,11 @@
+build/
+dist/
+*.dmg
+*.zip
+config.json
+results.md
+variants/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
