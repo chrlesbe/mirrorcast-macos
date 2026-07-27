@@ -3,7 +3,7 @@
 //
 //  MirrorCast for macOS · https://github.com/greensteindesign/mirrorcast-macos
 //  Powered by Greenstein.Design (https://greenstein.design)
-//  by René Grebenstein (https://renegrebenstein.de)
+//  by Rene Grebenstein (https://renegrebenstein.de)
 //
 
 import AppKit
@@ -326,7 +326,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         ganz ohne AirPlay, Chromecast oder Zusatzhardware.
 
         Powered by Greenstein.Design
-        von René Grebenstein
+        von Rene Grebenstein
 
         Lizenz: PolyForm Noncommercial 1.0.0
         Nutzt ffmpeg (separat zu installieren) und optional BlackHole.

@@ -61,7 +61,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>LSUIElement</key><true/>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSHumanReadableCopyright</key>
-    <string>© 2026 René Grebenstein · Greenstein Designagentur · PolyForm Noncommercial 1.0.0</string>
+    <string>© 2026 Rene Grebenstein · Greenstein Designagentur · PolyForm Noncommercial 1.0.0</string>
     <key>NSLocalNetworkUsageDescription</key>
     <string>MirrorCast sucht Fernseher im lokalen Netzwerk und sendet das Bild dorthin.</string>
     <key>NSMicrophoneUsageDescription</key>

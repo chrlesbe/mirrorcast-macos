@@ -107,7 +107,7 @@ solely to describe compatibility, as permitted by nominative fair use.
 
 ## 6. MirrorCast itself
 
-Copyright © 2026 René Grebenstein · Greenstein Designagentur
+Copyright © 2026 Rene Grebenstein · Greenstein Designagentur
 https://greenstein.design · https://renegrebenstein.de
 
 Licensed under the **PolyForm Noncommercial License 1.0.0** — see

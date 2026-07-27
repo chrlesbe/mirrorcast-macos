@@ -10,7 +10,7 @@
 [![Platform](https://img.shields.io/badge/macOS-12%2B-111?style=for-the-badge)](https://github.com/greensteindesign/mirrorcast-macos/releases/latest)
 [![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial-777?style=for-the-badge)](LICENSE.md)
 
-*Powered by [Greenstein.Design](https://greenstein.design) · built by [René Grebenstein](https://renegrebenstein.de)*
+*Powered by [Greenstein.Design](https://greenstein.design) · built by [Rene Grebenstein](https://renegrebenstein.de)*
 
 </div>
 
