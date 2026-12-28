@@ -43,12 +43,15 @@ echo "▸ Erzeuge App-Icon"
 swift "$ROOT/tools/make_icon.swift" "$BUILD/AppIcon.iconset" >/dev/null
 iconutil -c icns "$BUILD/AppIcon.iconset" -o "$APP/Contents/Resources/AppIcon.icns"
 
+cp "$ROOT/docs/aide-fr.html" "$APP/Contents/Resources/"
+
 echo "▸ Schreibe Info.plist"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>CFBundleDevelopmentRegion</key><string>fr</string>
     <key>CFBundleName</key><string>$APP_NAME</string>
     <key>CFBundleDisplayName</key><string>$APP_NAME</string>
     <key>CFBundleExecutable</key><string>$APP_NAME</string>
@@ -63,9 +66,9 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>NSHumanReadableCopyright</key>
     <string>© 2026 Rene Grebenstein · Greenstein Designagentur · PolyForm Noncommercial 1.0.0</string>
     <key>NSLocalNetworkUsageDescription</key>
-    <string>MirrorCast sucht Fernseher im lokalen Netzwerk und sendet das Bild dorthin.</string>
+    <string>MirrorCast recherche les téléviseurs du réseau local et leur envoie l’image.</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>Wird benötigt, um den Systemton (über ein Loopback-Gerät wie BlackHole) mitzusenden.</string>
+    <string>Nécessaire pour transmettre le son du système (via un périphérique de bouclage comme BlackHole).</string>
 </dict>
 </plist>
 PLIST
@@ -78,7 +81,7 @@ DMG_ROOT="$BUILD/dmg"
 mkdir -p "$DMG_ROOT"
 cp -R "$APP" "$DMG_ROOT/"
 ln -s /Applications "$DMG_ROOT/Applications"
-cp "$ROOT/README.md" "$DMG_ROOT/LIESMICH.md" 2>/dev/null || true
+cp "$ROOT/LISEZMOI.md" "$DMG_ROOT/LISEZMOI.md" 2>/dev/null || true
 hdiutil create -volname "$APP_NAME $VERSION" -srcfolder "$DMG_ROOT" \
     -ov -format UDZO "$DIST/$APP_NAME-$VERSION.dmg" >/dev/null
 

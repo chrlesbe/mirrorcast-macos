@@ -107,17 +107,17 @@ final class MirrorEngine {
         guard !isRunning else { return }
         stoppedByUser = false
         self.profile = profile
-        state = .preparing("Starte Encoder …")
+        state = .preparing("Démarrage de l’encodeur…")
 
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             guard let self else { return }
             guard let ffmpeg = Self.findFFmpeg() else {
-                self.state = .failed("ffmpeg wurde nicht gefunden. Bitte im Menü „ffmpeg installieren …“ folgen.")
+                self.state = .failed("ffmpeg est introuvable. Suis les instructions de « Installer ffmpeg… » dans le menu.")
                 return
             }
             let described = device.controlURL == nil ? SSDP.describe(device) : device
             guard described.controlURL != nil else {
-                self.state = .failed("\(described.name) akzeptiert keine Wiedergabe (kein AVTransport).")
+                self.state = .failed("\(described.name) n’accepte pas la lecture (pas d’AVTransport).")
                 return
             }
             let transport = AVTransport(device: described)
@@ -151,13 +151,13 @@ final class MirrorEngine {
 
             // Give the TV a ~20 s cushion before it starts pulling: these
             // players buffer very little themselves and stutter otherwise.
-            self.state = .preparing("Fülle Puffer (≈20 s) …")
+            self.state = .preparing("Mise en mémoire tampon (≈20 s)…")
             hub.waitForBuffer(bytes: StreamHub.burstBytes, timeout: 60)
             if self.stoppedByUser { return }
 
             let ip = Self.localAddress(towards: described.ip)
             self.streamURL = "http://\(ip):\(Self.streamPort)/screen.\(profile.fileExtension)"
-            self.onLog?("Stream-URL: \(self.streamURL)")
+            self.onLog?("URL du flux : \(self.streamURL)")
 
             do {
                 try self.push()
@@ -184,7 +184,7 @@ final class MirrorEngine {
     ///   curl -r 0-2000000 http://localhost:8790/screen.mpg -o probe.mpg
     func startSelfTest(profile: MirrorProfile, captureAudio: Bool) {
         guard !isRunning, let ffmpeg = Self.findFFmpeg() else {
-            state = .failed("ffmpeg fehlt — Selbsttest nicht möglich.")
+            state = .failed("ffmpeg est absent : autotest impossible.")
             return
         }
         self.profile = profile
@@ -204,14 +204,14 @@ final class MirrorEngine {
         do { try server.start() } catch {
             state = .failed(error.localizedDescription); return
         }
-        state = .preparing("Selbsttest: Stream auf Port \(Self.streamPort)")
+        state = .preparing("Autotest : flux sur le port \(Self.streamPort)")
     }
 
     private func push() throws {
         guard let transport else { return }
         server?.resetSession()
         try transport.play(url: streamURL,
-                           title: "Mac-Bildschirm",
+                           title: "Partage depuis le Mac",
                            mime: profile.mime,
                            dlnaFlags: profile.dlnaFlags,
                            size: HTTPStreamServer.fakeSize,
@@ -239,12 +239,12 @@ final class MirrorEngine {
             case "STOPPED", "NO_MEDIA_PRESENT":
                 failures += 1
                 if failures > 8 {
-                    self.state = .failed("Der Fernseher verweigert die Wiedergabe. "
-                                         + "Bitte ein anderes Qualitätsprofil wählen.")
+                    self.state = .failed("Le téléviseur refuse la lecture. "
+                                         + "Choisis un autre profil dans « Qualité / Format ».")
                     self.teardown()
                     return
                 }
-                self.onLog?("TV hat gestoppt — starte Wiedergabe neu …")
+                self.onLog?("La TV s’est arrêtée : relance de la lecture…")
                 try? self.push()
             default:
                 break

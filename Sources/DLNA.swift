@@ -29,8 +29,8 @@ enum DLNAError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .noAVTransport(let n): return "\(n) bietet keinen AVTransport-Dienst (kein Media Renderer)."
-        case .http(let c, let a): return "Der Fernseher lehnte \(a) ab (UPnP-Fehler \(c))."
+        case .noAVTransport(let n): return "\(n) ne propose pas de service AVTransport (ce n’est pas un Media Renderer)."
+        case .http(let c, let a): return "Le téléviseur a refusé \(a) (erreur UPnP \(c))."
         case .network(let m): return m
         }
     }

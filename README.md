@@ -1,3 +1,5 @@
+> **🇫🇷 Version française non officielle : [lire le LISEZMOI](LISEZMOI.md).** Unofficial French translation of [MirrorCast](https://github.com/greensteindesign/mirrorcast-macos) by Rene Grebenstein. The app’s interface in this fork is in French; the instructions below describe the original German version.
+
 <div align="center">
 
 # MirrorCast for macOS

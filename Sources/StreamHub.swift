@@ -84,7 +84,7 @@ final class StreamHub {
             proc.standardOutput = out
             proc.standardError = FileHandle.nullDevice
             do { try proc.run() } catch {
-                onEncoderFailure?("ffmpeg konnte nicht gestartet werden: \(error.localizedDescription)")
+                onEncoderFailure?("Impossible de lancer ffmpeg : \(error.localizedDescription)")
                 return
             }
             process = proc
@@ -112,8 +112,8 @@ final class StreamHub {
             if Date().timeIntervalSince(started) < 3 {
                 consecutiveFailures += 1
                 if consecutiveFailures >= 3 {
-                    onEncoderFailure?("Die Bildschirmaufnahme wurde abgelehnt. Bitte MirrorCast in "
-                        + "Systemeinstellungen › Datenschutz & Sicherheit › Bildschirmaufnahme erlauben.")
+                    onEncoderFailure?("L’enregistrement de l’écran a été refusé. Autorise MirrorCast dans "
+                        + "Réglages Système › Confidentialité et sécurité › Enregistrement de l’écran et des sons du système.")
                     return
                 }
             } else {

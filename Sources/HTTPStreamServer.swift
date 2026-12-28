@@ -45,7 +45,7 @@ final class HTTPStreamServer {
     func start() throws {
         signal(SIGPIPE, SIG_IGN)
         listenFD = socket(AF_INET, SOCK_STREAM, 0)
-        guard listenFD >= 0 else { throw DLNAError.network("Socket konnte nicht erstellt werden.") }
+        guard listenFD >= 0 else { throw DLNAError.network("Impossible de créer le socket.") }
 
         var yes: Int32 = 1
         setsockopt(listenFD, SOL_SOCKET, SO_REUSEADDR, &yes, socklen_t(MemoryLayout<Int32>.size))
@@ -62,11 +62,11 @@ final class HTTPStreamServer {
         }
         guard bound == 0 else {
             close(listenFD)
-            throw DLNAError.network("Port \(port) ist belegt — läuft MirrorCast bereits?")
+            throw DLNAError.network("Le port \(port) est occupé. MirrorCast est-il déjà ouvert ?")
         }
         guard listen(listenFD, 8) == 0 else {
             close(listenFD)
-            throw DLNAError.network("Der Streaming-Port konnte nicht geöffnet werden.")
+            throw DLNAError.network("Impossible d’ouvrir le port de diffusion.")
         }
 
         running = true
@@ -129,7 +129,7 @@ final class HTTPStreamServer {
         if let e = end, e - start + 1 <= 4 * 1024 * 1024 {
             let n = e - start + 1
             _ = writeAll(fd, hub.tail(n))
-            onLog?("Sondierung beantwortet (\(n) Bytes)")
+            onLog?("Réponse à un sondage (\(n) octets)")
             return
         }
 
@@ -138,7 +138,7 @@ final class HTTPStreamServer {
         if let base = sessionBase { want = base + start }
         lock.unlock()
 
-        onLog?(want == nil ? "Neue Stream-Session" : "Fortsetzung ab Byte \(start)")
+        onLog?(want == nil ? "Nouvelle session de diffusion" : "Reprise à l’octet \(start)")
         try? hub.stream(from: want, onBase: { [weak self] base in
             guard let self else { return }
             self.lock.lock(); self.sessionBase = base - start; self.lock.unlock()

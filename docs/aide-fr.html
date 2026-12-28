@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Aide MirrorCast</title><style>body{font:16px/1.6 -apple-system,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;color:#1d1d1f;background:#fff}
+header{text-align:center}h1{font-size:2.1em}h2{margin-top:1.6em}h3{line-height:1.4}a{color:#0066cc}hr{border:0;border-top:1px solid #8884;margin:2em 0}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #8885;padding:8px 10px;text-align:left;vertical-align:top}
+code{font:.88em ui-monospace,Menlo,monospace;background:#8882;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{background:#8882;padding:14px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0;overflow-wrap:normal}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:4px solid #3ec00f}
+@media(prefers-color-scheme:dark){body{color:#f5f5f7;background:#1d1d1f}a{color:#4da3ff}}</style></head><body>
+<header>
+<h1 id="mirrorcast-pour-macos">MirrorCast pour macOS</h1>
+<h3 id="la-recopie-décran-du-mac-vers-nimporte-quelle-smart-tv--la-solution-native-sur-macos-pour-diffuser-à-la-manière-de-miracast-gratuitement-et-sans-matériel-supplémentaire">La recopie d’écran du Mac vers n’importe quelle smart TV : la solution native sur macOS pour diffuser à la manière de Miracast, gratuitement et sans matériel supplémentaire.</h3>
+<p><strong>Sans AirPlay. Sans Chromecast. Sans câble HDMI. Sans abonnement.</strong></p>
+<p><em>Powered by <a href="https://greenstein.design">Greenstein.Design</a> · créé par <a href="https://renegrebenstein.de">Rene Grebenstein</a></em></p>
+</header>
+<blockquote><strong>Version française non officielle</strong> de <a href="https://github.com/greensteindesign/mirrorcast-macos">MirrorCast</a>, créé par Rene Grebenstein. Seuls les textes et l’aide intégrée ont changé ; le fonctionnement est identique.</blockquote>
+<hr>
+<h2 id="à-quoi-ça-sert">À quoi ça sert</h2>
+<p>macOS <strong>ne prend pas en charge Miracast</strong> et les smart TV un peu anciennes <strong>n’ont pas AirPlay</strong>. MirrorCast comble ce manque : c’est une petite app native, logée dans la barre de menus, qui recopie l’écran du Mac, <strong>avec le son</strong>, sur pratiquement toute TV compatible <strong>DLNA/UPnP</strong>, soit presque toutes les smart TV vendues depuis 2012 environ.</p>
+<p>Elle fonctionne particulièrement bien avec les TV que les autres outils laissent de côté :</p>
+<div class="t"><table><tr><th>Marque</th><th>Modèles courants</th></tr><tr><td><strong>Philips</strong></td><td>séries xxPFS / xxPFT / xxPUS (2012–2018, sans Android)</td></tr><tr><td><strong>Samsung</strong></td><td>Smart TV séries C/D/E/F/H/J et plus récentes</td></tr><tr><td><strong>Sony</strong></td><td>Bravia (avant et avec Android)</td></tr><tr><td><strong>Panasonic · LG · Toshiba · Sharp · Grundig · Medion</strong></td><td>tout modèle compatible DLNA / « Media Player » / « Wireless Display »</td></tr></table></div>
+<blockquote><strong>Est-ce vraiment du Miracast ?</strong> Non, et c’est tout l’intérêt. Miracast est une norme de la Wi-Fi Alliance qu’Apple n’a jamais intégrée à macOS : il n’existe donc pas de véritable émetteur Miracast sur Mac. MirrorCast obtient le <strong>même résultat de façon native</strong> (l’écran et le son du Mac sur la TV, en Wi-Fi) en s’appuyant sur le DLNA/UPnP déjà présent dans ces TV. C’est la réponse pratique à la question « comment faire du Miracast depuis un MacBook ».</blockquote>
+<p><strong>Le décalage est de quelques secondes.</strong> Parfait pour les films, les séries, YouTube, les photos, les présentations et la musique. Pas fait pour le jeu ni pour un travail précis à la souris.</p>
+<hr>
+<h2 id="installation">Installation</h2>
+<ol><li><strong>Compile la version française</strong> (voir <a href="#compiler-depuis-les-sources">Compiler depuis les sources</a>), puis glisse <strong>MirrorCast</strong> dans le dossier <em>Applications</em>. Le <code>.dmg</code> de la <a href="https://github.com/greensteindesign/mirrorcast-macos/releases/latest">page officielle</a> est en allemand.
+</li><li><strong>Premier lancement :</strong> clic droit sur l’app → <strong>Ouvrir</strong> → <strong>Ouvrir</strong> (l’app est signée en ad hoc, sans notarisation d’Apple ; Gatekeeper demande donc une confirmation, une seule fois).
+</li><li><strong>Installe ffmpeg</strong>, l’encodeur piloté par MirrorCast. Il n’est pas fourni, pour des raisons de licence :
+<pre><code>brew install ffmpeg</code></pre>
+<p>Pas encore de <a href="https://brew.sh">Homebrew</a> ? Installe-le d’abord, ou récupère une version statique sur <a href="https://ffmpeg.org/download.html">ffmpeg.org</a>.</p>
+</li><li>À la première recopie, macOS demande l’accès à l’<strong>enregistrement de l’écran</strong> et au <strong>réseau local</strong>. Les deux sont indispensables ; rien ne sort de ton réseau.
+</li></ol>
+<h3 id="le-son-facultatif-mais-recommandé">Le son (facultatif, mais recommandé)</h3>
+<p>macOS ne peut pas capturer seul le son du système. Le pilote de bouclage gratuit et open source <a href="https://github.com/ExistentialAudio/BlackHole"><strong>BlackHole</strong></a> règle le problème :</p>
+<pre><code>brew install blackhole-2ch</code></pre>
+<p>Choisis ensuite <strong>Réglages Système → Son → Sortie → BlackHole 2ch</strong>. Le Mac devient muet et la TV sert de haut-parleur (volume à la télécommande). L’image et le son restent synchronisés, car ils voyagent dans le même flux. MirrorCast détecte BlackHole automatiquement.</p>
+<hr>
+<h2 id="utilisation">Utilisation</h2>
+<ol><li>Clique sur l’<strong>icône TV</strong> dans la barre de menus.
+</li><li><strong>Téléviseur →</strong> choisis ta TV (MirrorCast trouve tous les lecteurs DLNA du réseau ; <em>Relancer la recherche</em> actualise la liste).
+</li><li><strong>Démarrer la recopie</strong> : après environ 20 secondes de mise en mémoire tampon, l’écran apparaît sur la TV.
+</li><li><strong>Arrêter la recopie</strong> met fin à la diffusion.
+</li></ol>
+<p>La TV et la qualité choisies sont mémorisées pour la fois suivante.</p>
+<hr>
+<h2 id="adapter-le-réglage-à-ta-tv">Adapter le réglage à ta TV</h2>
+<p>Les formats acceptés varient selon la génération de la TV. Pour en changer, passe par <strong>Qualité / Format</strong> :</p>
+<div class="t"><table><tr><th>Profil</th><th>Conteneur / Codecs</th><th>À utiliser quand</th></tr><tr><td><strong>MPEG-2 / AC3</strong> <em>(par défaut)</em></td><td>MPEG-PS, MPEG-2 720×576, AC3</td><td>le choix le plus sûr : fonctionne sur les TV de 2012 à 2018</td></tr><tr><td><strong>MPEG-2 / MP2</strong></td><td>MPEG-PS, MPEG-2, son MP2</td><td>la TV n’a pas de licence AC3 (pas de son avec le profil par défaut)</td></tr><tr><td><strong>M2TS / MPEG-2</strong></td><td>flux de transport à paquets de 192 octets</td><td>la TV attend du <code>video/vnd.dlna.mpeg-tts</code></td></tr><tr><td><strong>H.264 / MKV (HD)</strong></td><td>Matroska, H.264 720p, AC3</td><td>TV plus récentes : image plus nette</td></tr><tr><td><strong>H.264 / M2TS (HD)</strong></td><td>flux de transport, H.264 720p</td><td>TV plus récentes qui refusent le MKV</td></tr></table></div>
+<p>Si un profil affiche une image figée ou « fichier non pris en charge », essaie simplement le suivant. Les utilisateurs avancés peuvent modifier la liste des profils dans <a href="https://github.com/chrlesbe/mirrorcast-macos/blob/main/Sources/Profiles.swift"><code>Sources/Profiles.swift</code></a> : chaque valeur est un simple argument ffmpeg.</p>
+<hr>
+<h2 id="pourquoi-les-vieilles-tv-sont-si-difficiles-la-partie-intéressante">Pourquoi les vieilles TV sont si difficiles (la partie intéressante)</h2>
+<p>Ces lecteurs annoncent des capacités qu’ils ne respectent pas pour les sources en direct. Obtenir une image stable a demandé une nuit de rétro-ingénierie, paquet par paquet ; les conclusions sont intégrées à l’app :</p>
+<ol><li><strong>MPEG-PS l’emporte sur MPEG-TS.</strong> La réponse <code>GetProtocolInfo</code> affiche fièrement des profils MPEG-TS, mais le lecteur de fichiers les rejette. C’est le flux de type DVD (MPEG-2 + AC3) qui est réellement décodé.
+</li><li><strong>Un flux en direct doit ressembler à un fichier.</strong> Les réponses fragmentées sans fin sont refusées. MirrorCast sert le direct avec un <code>Content-Length</code>, un <code>Accept-Ranges</code> et une durée plausible.
+</li><li><strong>La taille annoncée doit rester sous 2³¹ octets.</strong> Plusieurs firmwares calculent la longueur en 32 bits signés ; un « fichier » de 4 Go déborde et produit <code>bytes=0-18446744072564584319</code> dans la requête, suivi de « fichier non pris en charge ».
+</li><li><strong>Les sondages de plage bornée exigent une réponse exacte.</strong> Le lecteur lit quelques centaines d’octets près de la fin avant de s’engager ; renvoyer un nombre d’octets différent interrompt la lecture.
+</li><li><strong>Les reconnexions doivent reprendre à l’octet près.</strong> Ces lecteurs se reconnectent en cours de flux et demandent une position précise. Leur envoyer les données les plus récentes ferait accélérer la lecture et grésiller le son. MirrorCast garde donc un tampon circulaire adressé par octet : chaque reconnexion reprend exactement là où elle s’était arrêtée.
+</li><li><strong>Mieux vaut une réserve que le temps réel.</strong> Les TV ne mettent presque rien en mémoire tampon ; MirrorCast prépare donc environ 20 Mio (≈20 s) avant de transmettre l’URL, puis conserve cette avance. C’est l’origine du décalage, et la raison pour laquelle la lecture reste fluide.
+</li><li><strong>Le multiplexeur doit continuer à se vider.</strong> macOS ne fournit des images que lorsque l’écran change ; sans un petit <code>max_interleave_delta</code>, un bureau immobile bloque aussi la piste audio.
+</li></ol>
+<p>Explication complète (en anglais) : <a href="https://github.com/chrlesbe/mirrorcast-macos/blob/main/docs/HOW-IT-WORKS.md"><code>docs/HOW-IT-WORKS.md</code></a>.</p>
+<hr>
+<h2 id="dépannage">Dépannage</h2>
+<div class="t"><table><tr><th>Symptôme</th><th>Solution</th></tr><tr><td><strong>Aucune TV trouvée</strong></td><td>La TV est-elle allumée et sur le même Wi-Fi ? Certaines apps (Spotify, par exemple) occupent le port SSDP : quitte-les et relance la recherche. Les réseaux invités et l’isolation des clients Wi-Fi bloquent la détection.</td></tr><tr><td><strong>Écran noir sur la TV</strong></td><td>Autorise MirrorCast à <strong>enregistrer l’écran</strong> dans Réglages Système → Confidentialité et sécurité, puis relance l’app.</td></tr><tr><td><strong>« Fichier non pris en charge »</strong></td><td>Essaie un autre profil dans <em>Qualité / Format</em>.</td></tr><tr><td><strong>La TV ignore la lecture (erreur UPnP 705)</strong></td><td>Son lecteur est bloqué sur une source morte : débranche la TV <strong>du secteur</strong> pendant 15 s (la veille ne suffit pas sur les Philips à démarrage rapide).</td></tr><tr><td><strong>Pas de son</strong></td><td>Installe BlackHole, choisis-le comme sortie du système et active <em>Transmettre le son</em>.</td></tr><tr><td><strong>Le son grésille</strong></td><td>Vérifie que BlackHole est réglé sur 48 kHz dans <em>Configuration audio et MIDI</em>, ou choisis un profil à plus faible débit.</td></tr><tr><td><strong>L’image saccade</strong></td><td>Débit Wi-Fi insuffisant : rapproche-toi du routeur ou relie le Mac par câble.</td></tr></table></div>
+<hr>
+<h2 id="version-en-ligne-de-commande">Version en ligne de commande</h2>
+<p>Une version du même moteur en Python, sans dépendance, se trouve dans <a href="https://github.com/chrlesbe/mirrorcast-macos/blob/main/cli/"><code>cli/</code></a>. Elle est pratique pour les scripts, les Mac sans écran ou le débogage :</p>
+<pre><code>python3 cli/mirror.py            # trouver la TV et démarrer la recopie
+python3 cli/mirror.py list       # lister les lecteurs DLNA
+python3 cli/testmatrix.py        # trouver le format que ta TV préfère</code></pre>
+<h2 id="compiler-depuis-les-sources">Compiler depuis les sources</h2>
+<pre><code>git clone https://github.com/chrlesbe/mirrorcast-macos.git
+cd mirrorcast-macos
+./build.sh          # → dist/MirrorCast.app, .dmg et .zip</code></pre>
+<p>Il faut les outils en ligne de commande de Xcode (<code>xcode-select --install</code>). Aucun paquet Swift externe, ni CocoaPods, ni Node : l’app est en Swift pur et n’utilise que les frameworks d’Apple.</p>
+<hr>
+<h2 id="crédits-licences-et-composants-tiers">Crédits, licences et composants tiers</h2>
+<p>MirrorCast n’embarque <strong>aucun</strong> code tiers. L’app pilote des outils que tu installes toi-même et utilise des normes ouvertes :</p>
+<div class="t"><table><tr><th>Composant</th><th>Rôle</th><th>Licence</th></tr><tr><td><a href="https://ffmpeg.org"><strong>FFmpeg</strong></a></td><td>capture d’écran et encodage en direct (appelé comme programme externe, <em>ni</em> fourni <em>ni</em> lié)</td><td><a href="https://ffmpeg.org/legal.html">LGPL-2.1+ / GPL-2+ selon la version compilée</a></td></tr><tr><td><a href="https://github.com/ExistentialAudio/BlackHole"><strong>BlackHole</strong></a> par Existential Audio</td><td>bouclage facultatif du son du système (installé séparément par l’utilisateur)</td><td><a href="https://github.com/ExistentialAudio/BlackHole/blob/master/LICENSE">GPL-3.0</a></td></tr><tr><td><a href="https://developer.apple.com/documentation/"><strong>AppKit · Foundation · CoreGraphics</strong></a></td><td>interface, réseau et dessin natifs de macOS</td><td>conditions du SDK d’Apple</td></tr><tr><td><a href="https://openconnectivity.org/developer/specifications/upnp-resources/upnp/"><strong>UPnP Device Architecture et UPnP AV</strong></a> (Open Connectivity Foundation)</td><td>détection SSDP et contrôle AVTransport</td><td>spécification ouverte</td></tr><tr><td><a href="https://en.wikipedia.org/wiki/Digital_Living_Network_Alliance"><strong>Recommandations DLNA</strong></a></td><td>indicateurs de profil <code>contentFeatures.dlna.org</code></td><td>norme du secteur</td></tr><tr><td><a href="https://brew.sh"><strong>Homebrew</strong></a></td><td>installateur recommandé pour ffmpeg et BlackHole</td><td><a href="https://github.com/Homebrew/brew/blob/master/LICENSE.txt">BSD-2-Clause</a></td></tr></table></div>
+<p><strong>Sources documentaires</strong> (consultées comme documentation, sans reprise de code) : les profils de lecteurs d’<a href="https://github.com/UniversalMediaServer/UniversalMediaServer">Universal Media Server</a> (GPL-2.0) et les forums de la communauté <a href="https://forum.serviio.org">Serviio</a> ont fourni des indications précieuses sur les conteneurs réellement acceptés par les TV Philips.</p>
+<p>Attributions complètes : <a href="https://github.com/chrlesbe/mirrorcast-macos/blob/main/THIRD-PARTY-NOTICES.md"><code>THIRD-PARTY-NOTICES.md</code></a>.</p>
+<p><em>Marques : Miracast est une marque de la Wi-Fi Alliance ; AirPlay et macOS sont des marques d’Apple Inc. ; Chromecast est une marque de Google LLC ; Philips, Samsung, Sony, LG et Panasonic sont des marques de leurs propriétaires respectifs. MirrorCast est un projet indépendant, sans affiliation, approbation ni parrainage de leur part.</em></p>
+<h2 id="licence">Licence</h2>
+<p><strong><a href="https://github.com/chrlesbe/mirrorcast-macos/blob/main/LICENSE.md">PolyForm Noncommercial License 1.0.0</a></strong> : utilisation, modification et partage libres pour tout usage <strong>non commercial</strong> (usage personnel, recherche, enseignement, associations caritatives). Un usage commercial nécessite une licence distincte : <a href="mailto:rene@greenstein.design">rene@greenstein.design</a>.</p>
+<h2 id="contribuer">Contribuer</h2>
+<p>Les pull requests sont les bienvenues, surtout pour de <strong>nouveaux profils de format adaptés aux TV que tu possèdes</strong>. Lance <code>python3 cli/testmatrix.py</code>, note la variante qui fonctionne, puis ouvre une PR ou une issue avec le résultat. La liste de compatibilité s’enrichit ainsi pour tout le monde.</p>
+<hr>
+<header>
+<p><strong>Conçu avec soin par <a href="https://greenstein.design">Greenstein.Design</a></strong> · <a href="https://renegrebenstein.de">renegrebenstein.de</a></p>
+<p>Si MirrorCast a sauvé ta soirée film, une ⭐ sur GitHub fait toujours très plaisir.</p>
+</header>
+</body></html>

@@ -24,7 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var selectedDevice: DLNADevice?
     private var profile: MirrorProfile = MirrorProfile.by(id: UserDefaults.standard.string(forKey: "profile") ?? "ps")
     private var captureAudio = UserDefaults.standard.object(forKey: "captureAudio") as? Bool ?? true
-    private var statusText = "Bereit"
+    private var statusText = "Prêt"
     private var scanning = false
     private var lastScan = Date.distantPast
 
@@ -55,7 +55,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         rescan()
 
         if let saved = UserDefaults.standard.string(forKey: "deviceUUID"), !saved.isEmpty {
-            statusText = "Suche zuletzt genutzten Fernseher …"
+            statusText = "Recherche du dernier téléviseur utilisé…"
         }
     }
 
@@ -68,18 +68,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func apply(_ state: MirrorState) {
         switch state {
         case .idle:
-            statusText = "Bereit"
+            statusText = "Prêt"
             statusItem.button?.image = Self.menuBarIcon(active: false)
         case .preparing(let info):
             statusText = info
             statusItem.button?.image = Self.menuBarIcon(active: false)
         case .mirroring(let name):
-            statusText = "Spiegelt auf \(name)"
+            statusText = "Diffusion sur \(name)"
             statusItem.button?.image = Self.menuBarIcon(active: true)
         case .failed(let message):
-            statusText = "Fehler"
+            statusText = "Erreur"
             statusItem.button?.image = Self.menuBarIcon(active: false)
-            alert(title: "Spiegelung fehlgeschlagen", message: message, style: .warning)
+            alert(title: "Échec de la recopie d’écran", message: message, style: .warning)
         }
         rebuildMenu()
     }
@@ -95,7 +95,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(status)
         menu.addItem(.separator())
 
-        let toggle = NSMenuItem(title: engine.isRunning ? "Spiegelung beenden" : "Spiegelung starten",
+        let toggle = NSMenuItem(title: engine.isRunning ? "Arrêter la recopie" : "Démarrer la recopie",
                                 action: #selector(toggleMirroring), keyEquivalent: "m")
         toggle.target = self
         toggle.isEnabled = engine.isRunning || selectedDevice != nil
@@ -103,14 +103,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
 
         // Devices
-        let deviceItem = NSMenuItem(title: "Fernseher", action: nil, keyEquivalent: "")
+        let deviceItem = NSMenuItem(title: "Téléviseur", action: nil, keyEquivalent: "")
         let deviceMenu = NSMenu()
         if scanning && devices.isEmpty {
-            let searching = NSMenuItem(title: "Suche läuft …", action: nil, keyEquivalent: "")
+            let searching = NSMenuItem(title: "Recherche en cours…", action: nil, keyEquivalent: "")
             searching.isEnabled = false
             deviceMenu.addItem(searching)
         } else if devices.isEmpty {
-            let none = NSMenuItem(title: "Kein Gerät gefunden", action: nil, keyEquivalent: "")
+            let none = NSMenuItem(title: "Aucun appareil trouvé", action: nil, keyEquivalent: "")
             none.isEnabled = false
             deviceMenu.addItem(none)
         }
@@ -123,14 +123,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             deviceMenu.addItem(item)
         }
         deviceMenu.addItem(.separator())
-        let rescanItem = NSMenuItem(title: "Erneut suchen", action: #selector(rescanAction), keyEquivalent: "r")
+        let rescanItem = NSMenuItem(title: "Relancer la recherche", action: #selector(rescanAction), keyEquivalent: "r")
         rescanItem.target = self
         deviceMenu.addItem(rescanItem)
         deviceItem.submenu = deviceMenu
         menu.addItem(deviceItem)
 
         // Quality
-        let qualityItem = NSMenuItem(title: "Qualität / Format", action: nil, keyEquivalent: "")
+        let qualityItem = NSMenuItem(title: "Qualité / Format", action: nil, keyEquivalent: "")
         let qualityMenu = NSMenu()
         for p in MirrorProfile.all {
             let item = NSMenuItem(title: p.title, action: #selector(selectProfile(_:)), keyEquivalent: "")
@@ -144,22 +144,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(qualityItem)
 
         // Sound
-        let soundItem = NSMenuItem(title: "Ton", action: nil, keyEquivalent: "")
+        let soundItem = NSMenuItem(title: "Son", action: nil, keyEquivalent: "")
         let soundMenu = NSMenu()
-        let enable = NSMenuItem(title: "Ton mitsenden", action: #selector(toggleAudio), keyEquivalent: "")
+        let enable = NSMenuItem(title: "Transmettre le son", action: #selector(toggleAudio), keyEquivalent: "")
         enable.target = self
         enable.state = captureAudio ? .on : .off
         soundMenu.addItem(enable)
         let installed = MirrorEngine.hasLoopbackAudio
-        let statusLine = NSMenuItem(title: installed ? "BlackHole erkannt ✓" : "BlackHole nicht installiert",
+        let statusLine = NSMenuItem(title: installed ? "BlackHole détecté ✓" : "BlackHole non installé",
                                     action: nil, keyEquivalent: "")
         statusLine.isEnabled = false
         soundMenu.addItem(statusLine)
         soundMenu.addItem(.separator())
-        let howto = NSMenuItem(title: "Ton einrichten …", action: #selector(showAudioHelp), keyEquivalent: "")
+        let howto = NSMenuItem(title: "Configurer le son…", action: #selector(showAudioHelp), keyEquivalent: "")
         howto.target = self
         soundMenu.addItem(howto)
-        let soundPrefs = NSMenuItem(title: "Ton-Einstellungen öffnen", action: #selector(openSoundSettings), keyEquivalent: "")
+        let soundPrefs = NSMenuItem(title: "Ouvrir les réglages du son", action: #selector(openSoundSettings), keyEquivalent: "")
         soundPrefs.target = self
         soundMenu.addItem(soundPrefs)
         soundItem.submenu = soundMenu
@@ -168,19 +168,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
 
         if MirrorEngine.findFFmpeg() == nil {
-            let missing = NSMenuItem(title: "⚠︎ ffmpeg installieren …", action: #selector(showFFmpegHelp), keyEquivalent: "")
+            let missing = NSMenuItem(title: "⚠︎ Installer ffmpeg…", action: #selector(showFFmpegHelp), keyEquivalent: "")
             missing.target = self
             menu.addItem(missing)
         }
-        let help = NSMenuItem(title: "Hilfe & Fehlerbehebung", action: #selector(openRepo), keyEquivalent: "")
+        let help = NSMenuItem(title: "Aide et dépannage", action: #selector(openHelp), keyEquivalent: "")
         help.target = self
         menu.addItem(help)
-        let about = NSMenuItem(title: "Über \(kAppName)", action: #selector(showAbout), keyEquivalent: "")
+        let about = NSMenuItem(title: "À propos de \(kAppName)", action: #selector(showAbout), keyEquivalent: "")
         about.target = self
         menu.addItem(about)
 
         menu.addItem(.separator())
-        let quit = NSMenuItem(title: "\(kAppName) beenden", action: #selector(quit), keyEquivalent: "q")
+        let quit = NSMenuItem(title: "Quitter \(kAppName)", action: #selector(quit), keyEquivalent: "q")
         quit.target = self
         menu.addItem(quit)
 
@@ -196,9 +196,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return
         }
         guard let device = selectedDevice else {
-            alert(title: "Kein Fernseher ausgewählt",
-                  message: "Bitte zuerst unter „Fernseher“ ein Gerät wählen. "
-                           + "Achte darauf, dass der TV eingeschaltet und im selben WLAN ist.",
+            alert(title: "Aucun téléviseur sélectionné",
+                  message: "Choisis d’abord un appareil dans le menu « Téléviseur ». "
+                           + "Vérifie que la TV est allumée et connectée au même réseau Wi-Fi.",
                   style: .informational)
             return
         }
@@ -256,7 +256,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                     UserDefaults.standard.set(found[0].uuid, forKey: "deviceUUID")
                 }
                 if !self.engine.isRunning {
-                    self.statusText = found.isEmpty ? "Kein Fernseher gefunden" : "Bereit"
+                    self.statusText = found.isEmpty ? "Aucun téléviseur trouvé" : "Prêt"
                 }
                 self.rebuildMenu()
                 // Optional autostart (used for testing and unattended setups):
@@ -271,22 +271,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func showAudioHelp() {
         let a = NSAlert()
-        a.messageText = "Ton auf den Fernseher bringen"
+        a.messageText = "Envoyer le son sur le téléviseur"
         a.informativeText = """
-        macOS kann Systemton nicht direkt aufnehmen. Dafür gibt es den kostenlosen \
-        Open-Source-Treiber BlackHole:
+        MirrorCast ne peut pas capturer directement le son du Mac. Il faut pour cela \
+        le pilote gratuit et open source BlackHole :
 
-        1. Installieren:  brew install blackhole-2ch
-           (oder Installer von existential.audio laden)
-        2. Systemeinstellungen › Ton › Ausgabe → „BlackHole 2ch“ wählen.
-        3. In MirrorCast „Ton mitsenden“ aktivieren und Spiegelung starten.
+        1. Installer :  brew install blackhole-2ch
+           (ou télécharger l’installateur sur existential.audio)
+        2. Réglages Système › Son › Sortie → choisir « BlackHole 2ch ».
+        3. Dans MirrorCast, activer « Transmettre le son » et démarrer la recopie.
 
-        Der Mac ist dann stumm — der Ton kommt aus dem Fernseher, Lautstärke \
-        regelst du mit der TV-Fernbedienung. Bild und Ton bleiben synchron, weil \
-        beides im selben Stream übertragen wird.
+        Le Mac devient alors muet : le son sort du téléviseur et le volume se règle \
+        avec la télécommande de la TV. L’image et le son restent synchronisés, car \
+        ils sont transmis dans le même flux.
         """
-        a.addButton(withTitle: "BlackHole herunterladen")
-        a.addButton(withTitle: "Schließen")
+        a.addButton(withTitle: "Télécharger BlackHole")
+        a.addButton(withTitle: "Fermer")
         if a.runModal() == .alertFirstButtonReturn {
             NSWorkspace.shared.open(URL(string: "https://existential.audio/blackhole/")!)
         }
@@ -294,18 +294,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func showFFmpegHelp() {
         let a = NSAlert()
-        a.messageText = "ffmpeg wird benötigt"
+        a.messageText = "ffmpeg est nécessaire"
         a.informativeText = """
-        MirrorCast nutzt ffmpeg zum Kodieren des Bildschirms. ffmpeg wird aus \
-        Lizenzgründen nicht mitgeliefert.
+        MirrorCast utilise ffmpeg pour encoder l’écran. Pour des raisons de licence, \
+        ffmpeg n’est pas fourni avec l’app.
 
-        Installation im Terminal:
+        Installation dans le Terminal :
             brew install ffmpeg
 
-        Danach MirrorCast neu starten.
+        Relance ensuite MirrorCast.
         """
-        a.addButton(withTitle: "ffmpeg.org öffnen")
-        a.addButton(withTitle: "Schließen")
+        a.addButton(withTitle: "Ouvrir ffmpeg.org")
+        a.addButton(withTitle: "Fermer")
         if a.runModal() == .alertFirstButtonReturn {
             NSWorkspace.shared.open(URL(string: "https://ffmpeg.org/download.html")!)
         }
@@ -315,26 +315,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.sound")!)
     }
 
-    @objc private func openRepo() { NSWorkspace.shared.open(URL(string: kRepo)!) }
+    /// Opens the bundled French guide, or the project page if it is missing.
+    @objc private func openHelp() {
+        NSWorkspace.shared.open(Bundle.main.url(forResource: "aide-fr", withExtension: "html")
+                                ?? URL(string: kRepo)!)
+    }
 
     @objc private func showAbout() {
         let a = NSAlert()
         a.messageText = "\(kAppName) \(kAppVersion)"
         a.informativeText = """
-        Kostenlose Bildschirmspiegelung von macOS auf DLNA-Fernseher — \
-        der native Weg, Miracast-artiges Streaming auf dem Mac zu nutzen, \
-        ganz ohne AirPlay, Chromecast oder Zusatzhardware.
+        Recopie d’écran gratuite de macOS vers les téléviseurs DLNA : \
+        la solution native pour diffuser depuis un Mac à la manière de Miracast, \
+        sans AirPlay, Chromecast ni matériel supplémentaire.
 
         Powered by Greenstein.Design
-        von Rene Grebenstein
+        par Rene Grebenstein
 
-        Lizenz: PolyForm Noncommercial 1.0.0
-        Nutzt ffmpeg (separat zu installieren) und optional BlackHole.
+        Licence : PolyForm Noncommercial 1.0.0
+        Utilise ffmpeg (à installer séparément) et, en option, BlackHole.
         """
         a.addButton(withTitle: "greenstein.design")
         a.addButton(withTitle: "renegrebenstein.de")
         a.addButton(withTitle: "GitHub")
-        a.addButton(withTitle: "Schließen")
+        a.addButton(withTitle: "Fermer")
         switch a.runModal() {
         case .alertFirstButtonReturn: NSWorkspace.shared.open(URL(string: kSiteAgency)!)
         case .alertSecondButtonReturn: NSWorkspace.shared.open(URL(string: kSiteAuthor)!)
