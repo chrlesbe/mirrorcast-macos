@@ -6,7 +6,7 @@
 
 **Sans AirPlay. Sans Chromecast. Sans câble HDMI. Sans abonnement.**
 
-[![Version officielle](https://img.shields.io/badge/Version%20officielle-MirrorCast%201.0.0-3ec00f?style=for-the-badge)](https://github.com/greensteindesign/mirrorcast-macos/releases/latest)
+[![Télécharger](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-MirrorCast%201.0.0%20FR-3ec00f?style=for-the-badge)](https://github.com/chrlesbe/mirrorcast-macos/releases/latest)
 [![Plateforme](https://img.shields.io/badge/macOS-12%2B-111?style=for-the-badge)](https://github.com/greensteindesign/mirrorcast-macos/releases/latest)
 [![Licence](https://img.shields.io/badge/Licence-PolyForm%20Noncommercial-777?style=for-the-badge)](LICENSE.md)
 
@@ -39,8 +39,8 @@ Elle fonctionne particulièrement bien avec les TV que les autres outils laissen
 
 ## Installation
 
-1. **Compile la version française** (voir [Compiler depuis les sources](#compiler-depuis-les-sources)), puis glisse **MirrorCast** dans le dossier *Applications*. Le `.dmg` de la [page officielle](https://github.com/greensteindesign/mirrorcast-macos/releases/latest) est en allemand.
-2. **Premier lancement :** clic droit sur l’app → **Ouvrir** → **Ouvrir** (l’app est signée en ad hoc, sans notarisation d’Apple ; Gatekeeper demande donc une confirmation, une seule fois).
+1. **Télécharge** `MirrorCast-1.0.0-fr.dmg` depuis la [page des versions](https://github.com/chrlesbe/mirrorcast-macos/releases/latest), ouvre-le et glisse **MirrorCast** dans le dossier *Applications*.
+2. **Premier lancement :** l’app n’est pas notarisée par Apple, macOS la bloque donc une fois. À partir de macOS 15, ouvre-la, ferme l’avertissement, puis va dans **Réglages Système → Confidentialité et sécurité → Ouvrir quand même**. Sur les versions plus anciennes : clic droit sur l’app → **Ouvrir** → **Ouvrir**.
 3. **Installe ffmpeg**, l’encodeur piloté par MirrorCast. Il n’est pas fourni, pour des raisons de licence :
    ```bash
    brew install ffmpeg

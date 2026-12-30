@@ -21,8 +21,8 @@ blockquote{margin:1em 0;padding:.4em 1em;border-left:4px solid #3ec00f}
 <p><strong>Le décalage est de quelques secondes.</strong> Parfait pour les films, les séries, YouTube, les photos, les présentations et la musique. Pas fait pour le jeu ni pour un travail précis à la souris.</p>
 <hr>
 <h2 id="installation">Installation</h2>
-<ol><li><strong>Compile la version française</strong> (voir <a href="#compiler-depuis-les-sources">Compiler depuis les sources</a>), puis glisse <strong>MirrorCast</strong> dans le dossier <em>Applications</em>. Le <code>.dmg</code> de la <a href="https://github.com/greensteindesign/mirrorcast-macos/releases/latest">page officielle</a> est en allemand.
-</li><li><strong>Premier lancement :</strong> clic droit sur l’app → <strong>Ouvrir</strong> → <strong>Ouvrir</strong> (l’app est signée en ad hoc, sans notarisation d’Apple ; Gatekeeper demande donc une confirmation, une seule fois).
+<ol><li><strong>Télécharge</strong> <code>MirrorCast-1.0.0-fr.dmg</code> depuis la <a href="https://github.com/chrlesbe/mirrorcast-macos/releases/latest">page des versions</a>, ouvre-le et glisse <strong>MirrorCast</strong> dans le dossier <em>Applications</em>.
+</li><li><strong>Premier lancement :</strong> l’app n’est pas notarisée par Apple, macOS la bloque donc une fois. À partir de macOS 15, ouvre-la, ferme l’avertissement, puis va dans <strong>Réglages Système → Confidentialité et sécurité → Ouvrir quand même</strong>. Sur les versions plus anciennes : clic droit sur l’app → <strong>Ouvrir</strong> → <strong>Ouvrir</strong>.
 </li><li><strong>Installe ffmpeg</strong>, l’encodeur piloté par MirrorCast. Il n’est pas fourni, pour des raisons de licence :
 <pre><code>brew install ffmpeg</code></pre>
 <p>Pas encore de <a href="https://brew.sh">Homebrew</a> ? Installe-le d’abord, ou récupère une version statique sur <a href="https://ffmpeg.org/download.html">ffmpeg.org</a>.</p>

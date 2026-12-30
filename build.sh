@@ -81,7 +81,7 @@ DMG_ROOT="$BUILD/dmg"
 mkdir -p "$DMG_ROOT"
 cp -R "$APP" "$DMG_ROOT/"
 ln -s /Applications "$DMG_ROOT/Applications"
-cp "$ROOT/LISEZMOI.md" "$DMG_ROOT/LISEZMOI.md" 2>/dev/null || true
+cp "$ROOT/LISEZMOI.md" "$ROOT/LICENSE.md" "$ROOT/THIRD-PARTY-NOTICES.md" "$DMG_ROOT/"
 hdiutil create -volname "$APP_NAME $VERSION" -srcfolder "$DMG_ROOT" \
     -ov -format UDZO "$DIST/$APP_NAME-$VERSION.dmg" >/dev/null
 
